@@ -83,7 +83,7 @@ async function checkModel(show = false) {
     if (show) dialog("本地模型", "<p>聊天模型　" + esc(s.chat) + "</p><p>向量模型　" + esc(s.embedding) +
       "</p><p>" + (ok ? "两个模型均已安装。首次加载可能需要一些时间。" :
         !s.online ? "请先从开始菜单打开 Ollama。" : "请在终端逐行运行以下命令。") + "</p>" +
-      s.missing.map(m => "<p><code>ollama pull " + esc(m) + "</code></p>").join("") +
+      (s.online ? s.missing : []).map(m => "<p><code>ollama pull " + esc(m) + "</code></p>").join("") +
       "<p>对话仅保留在当前网页内，刷新后清空。已上传的文档片段和向量会保留在本机。</p>");
   } catch { $("modelState").textContent = "请检查本地服务"; }
 }
@@ -112,7 +112,7 @@ async function refresh() {
   const count = files.reduce((sum, item) => sum + item.count, 0);
   $("fileCount").textContent = files.length + " 份文档";
   $("intro").textContent = demo ? "从星桥公司的示例制度中查找答案，查看每条回答的出处。" :
-    files.length ? "根据你上传的资料回答，点击来源可核对原文。" : "先上传 PDF 或 Word，再试着问一个文档里的问题。";
+    files.length ? "根据你上传的资料回答，回答下方会显示引用原文和位置。" : "先上传 PDF 或 Word，再试着问一个文档里的问题。";
   $("description").textContent = demo ? "以下是虚构的星桥公司制度。上传文件后将切换到独立的「我的知识库」。" :
     "文档片段和向量保存在本机。请使用可信、已脱敏的文件。";
   $("docTotal").textContent = spaces[space] + "  ·  " + files.length + " 份文档  /  " + count + " 个片段";

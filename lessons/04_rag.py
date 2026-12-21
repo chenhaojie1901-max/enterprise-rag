@@ -12,8 +12,10 @@ docs = [
     Document(page_content="差旅报销须在返程后 15 个自然日内提交。", metadata={"source": "财务制度 第 1 段"}),
 ]
 url = "http://127.0.0.1:11434"
+embedding = OllamaEmbeddings(model="qwen3-embedding:0.6b", base_url=url,
+                             client_kwargs={"trust_env": False})
 db = Chroma.from_documents(
-    documents=docs, embedding=OllamaEmbeddings(model="qwen3-embedding:0.6b", base_url=url),
+    documents=docs, embedding=embedding,
     collection_metadata={"hnsw:space": "cosine"},
 )
 question = input("输入问题，直接回车试用默认问题：").strip() or "出差回来多久内可以报销？"
@@ -33,6 +35,7 @@ prompt = ChatPromptTemplate.from_messages([
 ])
 
 # G（生成）：让模型根据原文组织答案。
-llm = ChatOllama(model="qwen3.5:4b", base_url=url, reasoning=False, temperature=0, num_gpu=0)
+llm = ChatOllama(model="qwen3.5:4b", base_url=url, reasoning=False, temperature=0,
+                 num_gpu=0, client_kwargs={"trust_env": False})
 result = (prompt | llm).invoke({"context": context, "question": question})
 print("模型回答：", result.content)

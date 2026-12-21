@@ -23,7 +23,8 @@ documents = [
 
 # 2. 向量模型把文本转成一串数字。文档和问题要用同一个模型。
 embeddings = OllamaEmbeddings(
-    model="qwen3-embedding:0.6b", base_url="http://127.0.0.1:11434"
+    model="qwen3-embedding:0.6b", base_url="http://127.0.0.1:11434",
+    client_kwargs={"trust_env": False},  # 访问本机无需使用系统代理
 )
 
 try:
