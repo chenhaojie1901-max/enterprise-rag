@@ -13,7 +13,7 @@ prompt = ChatPromptTemplate.from_messages([
     ("human", "原文：\n{context}\n\n问题：{question}"),
 ])
 # 2. 选择本机的聊天模型。上一关的向量模型负责检索。
-model = ChatOllama(model="qwen3.5:4b", reasoning=False, temperature=0,
+model = ChatOllama(model="qwen3.5:4b", reasoning=False, temperature=0, num_gpu=0,
                    base_url="http://127.0.0.1:11434")
 # 3. | 把提示词和模型接起来。invoke 会把输入送进这条链。
 chain = prompt | model
