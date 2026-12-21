@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>知页 · 企业知识库</title>
+  <link rel="icon" href="/book.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <button id="shade" aria-label="收起菜单" hidden></button>
+  <aside>
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>知页<span class="en">ZHIYE</span></div>
+    <button class="new" id="new"><i data-icon="plus"></i>新建对话</button>
+    <nav>
+      <button data-page="chat" class="active"><i data-icon="chat"></i>知识问答</button>
+      <button data-page="docs"><i data-icon="folder"></i>文档管理</button>
+      <button data-page="eval"><i data-icon="chart"></i>检索评测</button>
+    </nav>
+    <div class="line"></div>
+    <div class="smallTitle">最近对话</div>
+    <div id="recent"></div>
+    <div class="bottom">
+      <button id="guide"><i data-icon="book"></i>学习指南<i data-icon="right"></i></button>
+      <button id="status"><span class="light"></span><span id="modelState">正在检测本地模型</span><i data-icon="settings"></i></button>
+    </div>
+  </aside>
+  <main>
+    <header>
+      <button id="menu" aria-label="展开菜单"><i data-icon="menu"></i></button>
+      <strong id="title">知识问答</strong>
+      <div class="push"></div>
+      <div class="space">
+        <i data-icon="layers"></i>
+        <select id="space" aria-label="选择知识库">
+          <option value="demo">示例知识库</option>
+          <option value="mine">我的知识库</option>
+        </select>
+        <i data-icon="down"></i>
+      </div>
+      <button class="outline" id="upload"><i data-icon="upload"></i>上传文档</button>
+      <input id="file" type="file" accept=".pdf,.docx" multiple hidden>
+    </header>
+    <section id="chat">
+      <div id="welcome">
+        <img class="hero" src="/book.svg" alt="">
+        <h1>今天想查点什么？</h1>
+        <p id="intro"></p>
+      </div>
+      <div id="messages" role="log" aria-label="当前对话" hidden></div>
+      <div class="composer">
+        <form id="form">
+          <textarea id="question" rows="2" maxlength="500" aria-label="输入问题" placeholder="输入问题，查找知识库中的答案…"></textarea>
+          <div class="tools">
+            <button type="button" id="scope" title="查看当前知识库的资料"><i data-icon="book"></i><span id="fileCount"></span></button>
+            <label title="检索片段数量"><i data-icon="sliders"></i>Top K
+              <select id="topk" aria-label="每次检索的片段数量">
+                <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option>
+              </select>
+            </label>
+            <button id="send" aria-label="发送问题" title="发送问题"><i data-icon="up"></i></button>
+          </div>
+        </form>
+        <div id="suggestions"></div>
+      </div>
+      <small class="foot">回答由本地模型生成，请核对引用原文</small>
+    </section>
+    <section id="docs" class="page" hidden>
+      <h2>知识库文档</h2>
+      <p id="description"></p>
+      <button id="drop"><i data-icon="upload"></i><b>点击上传，或拖入文件</b><small>文本型 PDF 或 Word（.docx） · 每份不超过 10 MB</small></button>
+      <h3 id="docTotal"></h3>
+      <div id="documents"></div>
+    </section>
+    <section id="eval" class="page" hidden>
+      <h2>检索效果评测</h2>
+      <p>用 6 道已标注正确出处的问题测试示例知识库。这里只评测原文排名，不调用聊天模型。</p>
+      <div class="evaluate">
+        <label>每题检索前 <select id="evalK" aria-label="评测时的检索数量"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select> 个片段</label>
+        <button id="run" class="primary"><i data-icon="play"></i>运行评测</button>
+      </div>
+      <div id="result" aria-live="polite"></div>
+      <div class="note"><b>怎么读这些数字？</b><p>命中率看的是有多少道题在前 K 个片段里找到了正确原文。MRR 看排名，排第 1 得 1 分，排第 2 得 0.5 分，没找到得 0 分，最后取平均。试着把 K 从 1 改为 3，再跑一次。</p></div>
+    </section>
+  </main>
+  <dialog id="dialog"><div class="dialoghead"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭"><i data-icon="x"></i></button></div><div id="body"></div></dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>
