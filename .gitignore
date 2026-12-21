@@ -1,0 +1,30 @@
+# 本地运行环境
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 真实业务数据和访问凭据永远留在本机
+.env*
+*.pem
+*.key
+*.sqlite*
+*.db
+data/
+uploads/
+chroma*/
+*.doc
+*.docx
+*.pdf
+*.xlsx
+*.csv
+*.zip
+*.txt
+!requirements.txt
